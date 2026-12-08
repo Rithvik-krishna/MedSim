@@ -7,7 +7,7 @@ export interface ChatMessage {
  *  Used by the typed-chat fallback when the live voice agent isn't up. */
 const PATIENT_STREAM_URL = '/agent/patient/stream';
 
-export async function* streamClaude(
+export async function* streamPatientChat(
   systemPrompt: string,
   messages: ChatMessage[],
   signal?: AbortSignal

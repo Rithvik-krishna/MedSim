@@ -3,7 +3,7 @@ import { BrandMark, enterHospital, goToLandingSection } from './chrome';
 import { FooterScene } from './pixel/FooterScene';
 
 const REPO = 'https://github.com/Rithvik-krishna/MedSim';
-const DEMO = 'https://medsim-0cla.onrender.com';
+const DEMO = '#';
 
 /** Landing footer: brand + links over the pixel night street, with the
  *  credits line sitting on the road at the very bottom. */
@@ -71,7 +71,7 @@ export function SiteFooter() {
       <div className="footer-base">
         <div className="wrap footer-base-inner">
           <p>
-            Built for Build with Agora Bengaluru 2026 with Agora Conversational AI, Murf Falcon and Sarvam.
+            Built with Agora Conversational AI, Murf Falcon and Sarvam.
           </p>
           <p className="footer-small">Synthetic cases, for training only. Not clinical advice.</p>
         </div>

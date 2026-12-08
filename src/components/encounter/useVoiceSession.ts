@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ActivePatient } from '../../game/types';
 import { POLYCLINIC_BED_INDEX, store, useStore } from '../../game/store';
 import type { ConversationStatus, SubtitleEvent } from '../../voice/conversation';
-import type { ChatMessage } from '../../voice/claude';
+import type { ChatMessage } from '../../voice/patientChat';
 import {
   disposePatientConversation,
   ensureAudioContext,

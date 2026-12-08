@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import type { ChatMessage } from '../../voice/claude';
+import type { ChatMessage } from '../../voice/patientChat';
 import { coachAfterUtterance } from '../../agents/coach';
 import { looksClinicalUtterance } from '../../agents/coachRules';
 import { looksLikeOrder } from '../../agents/nurseAgent';

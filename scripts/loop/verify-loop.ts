@@ -12,8 +12,8 @@
  * the submission video: over a multi-hour build, the loop keeps the
  * simulator honest without human supervision.
  *
- * Invoked either directly (`node scripts/loop/verify-loop.ts`) or from
- * the slash command `scripts/loop/verify-loop.md`.
+ * Invoked directly (`node scripts/loop/verify-loop.ts`).
+
  */
 
 import { spawnSync } from 'node:child_process';

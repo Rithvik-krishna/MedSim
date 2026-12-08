@@ -10,7 +10,7 @@
 
 import { useMemo } from 'react';
 import type { ActivePatient } from '../game/types';
-import type { ChatMessage } from '../voice/claude';
+import type { ChatMessage } from '../voice/patientChat';
 import { getLastTranscript } from '../voice/conversationStore';
 import { buildDebriefRequest } from './debriefRequest';
 import { requestSimpleDebrief, simpleDebriefToEvaluation } from './simpleDebrief';

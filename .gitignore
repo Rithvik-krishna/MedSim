@@ -12,13 +12,9 @@ tsconfig.tsbuildinfo
 *.pem
 *.key
 
-# Every dot-directory: editor, agent, tool and MCP state
-# (.claude, .playwright-mcp, .vscode, .idea, .agents, .cursor, ...)
-.*/
-# Local MCP / tool config files
-.mcp.json
-skills-lock.json
-/skills/
+# Editor and IDE directories
+.vscode/
+.idea/
 
 # Internal docs and working notes are not part of the repo
 docs/
@@ -36,10 +32,7 @@ verify.log
 .DS_Store
 Thumbs.db
 desktop.ini
-
-# Local AI-assistant notes and any chat transcripts never leave this machine
-NOTES.md
 *.jsonl
 
-# Deployment notes live in the README (render.yaml is the real config)
+# Deployment notes
 DEPLOY.md

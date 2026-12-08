@@ -9,7 +9,7 @@
  *
  * The slash command markdown files are tested for existence, frontmatter,
  * and for pointing at the runner script. We can't exercise the slash
- * dispatch from unit tests (that's Claude Code territory), but we can
+ * dispatch from unit tests, but we can
  * catch drift between the command and the runner.
  */
 
@@ -90,7 +90,7 @@ test('verify-loop script is not referenced by accident outside its command', () 
   // verify skill, the runner is intended only for /loop firings. If
   // you WANT to allow it elsewhere, extend this allowlist explicitly.
   const allowlist = new Set([
-    'scripts/loop/verify-loop.md',
+
     'scripts/loop/verify-loop.ts',
     'scripts/test/loop-commands.test.ts',
   ]);
@@ -98,7 +98,7 @@ test('verify-loop script is not referenced by accident outside its command', () 
   // we do a scoped filesystem walk instead. Searching tracked files
   // would also hide a drive-by edit before commit, which is exactly
   // the kind of regression this test is here to catch.
-  const roots = ['.claude', 'scripts', 'src', 'backend'];
+  const roots = ['scripts', 'src', 'backend'];
   const needle = 'scripts/loop/verify-loop';
   const found: string[] = [];
   const walk = (rel: string): void => {

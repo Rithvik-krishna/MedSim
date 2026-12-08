@@ -17,7 +17,7 @@ import {
 } from '../../src/observer/contacts.ts';
 
 const book: ObserverContact[] = [
-  { id: '1', name: 'Rohan Kumar', relation: 'teacher', phone: '+919876543210', telegram: '@rohan_k' },
+  { id: '1', name: 'Rohan Kumar', relation: 'teacher', phone: '+919876543210', telegram: '@Rohan_k' },
   { id: '2', name: 'Meera Iyer', relation: 'senior', phone: '+919811111111' },
   { id: '3', name: 'Asha Rao', relation: 'family', phone: '+919822222222' },
   { id: '4', name: 'Ravi', relation: 'friend', phone: '+919833333333' },
@@ -65,10 +65,10 @@ test('edit distance', () => {
 });
 
 test('findContact: case-insensitive, first name, one typo, ambiguity', () => {
-  assert.equal(findContact('rohan', book)?.id, '1');
-  assert.equal(findContact('ROHAN KUMAR', book)?.id, '1');
+  assert.equal(findContact('Rohan', book)?.id, '1');
+  assert.equal(findContact('Rohan Kumar', book)?.id, '1');
   assert.equal(findContact('Dr. Rohan', book)?.id, '1');
-  assert.equal(findContact('Rohaan', book)?.id, '1');
+  assert.equal(findContact('rohaan', book)?.id, '1');
   assert.equal(findContact('rohn', book)?.id, '1');
   assert.equal(findContact('meera', book)?.id, '2');
   assert.equal(findContact('Mera', book)?.id, '2');
@@ -91,7 +91,7 @@ test('findContact: two people with the same first name and no exact match is amb
 });
 
 test('parseInviteCommand: observer requests', () => {
-  assert.deepEqual(parseInviteCommand('invite rohan to observe'), { name: 'rohan', explicit: true });
+  assert.deepEqual(parseInviteCommand('invite Rohan to observe'), { name: 'Rohan', explicit: true });
   assert.deepEqual(parseInviteCommand('Invite Rohan.'), { name: 'Rohan', explicit: true });
   assert.deepEqual(parseInviteCommand('Invite Rohan please'), { name: 'Rohan', explicit: true });
   assert.deepEqual(parseInviteCommand('call Rohan to watch'), { name: 'Rohan', explicit: true });

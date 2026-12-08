@@ -2,7 +2,7 @@
 FastAPI backend for the MedSim simulator.
 
 Hosts:
-  /agent/*            Claude Managed Agents proxy (medsim-attending; optional)
+  /agent/*            Managed Agents proxy (medsim-attending; optional)
   /agent/nurse/act    agentic charge-nurse tool-use loop (Sarvam / Groq)
   /agent/debrief/simple  JSON debrief without Anthropic
   /agent/debrief/osce    OSCE examiner marking (checklist + global rating)
@@ -208,7 +208,7 @@ def health():
 
 
 # ───────────────────────────────────────────────────────────────────────────
-# Claude Managed Agents proxy
+# Managed Agents proxy
 # ───────────────────────────────────────────────────────────────────────────
 #
 # The browser talks to this server instead of the Anthropic API directly so
@@ -255,7 +255,7 @@ def health():
 #                                                Managed Agent session.
 #
 # TODO: verify wire names against
-# https://platform.claude.com/docs/en/managed-agents/ before submission: 
+# Managed Agents documentation:
 # the SDK is beta and field names can drift.
 
 import asyncio
@@ -298,7 +298,7 @@ ENV_NAME = "medsim-attending-env"
 
 # Direct-inference model for the dedicated triage-reasoning endpoint.
 # Pinned to Opus 4.7 because the spec reserves triage for the strongest
-# clinical-reasoning model: see NOTES.md's "Model routing" table. This
+# clinical-reasoning model for triage routing. This
 # is a separate code path from the Managed Agent (AGENT_MODEL); the
 # agent observes the whole encounter, triage classifies one arrival.
 TRIAGE_MODEL = "claude-opus-4-7"
@@ -700,9 +700,9 @@ MEDSIM_CUSTOM_TOOLS: list[dict] = [
         # Credential-vault demo tool. When the agent emits this, the
         # browser calls POST /agent/vault/ehr/lookup. The backend attaches
         # the EHR auth token from server-side state (env var) and returns
-        # the fake record. The EHR_API_TOKEN never touches the Claude
+        # the fake record. The EHR_API_TOKEN never touches the agent
         # context or the browser: it's the "credential vault" pattern
-        # from Michael's Managed Agents session, modeled for a demo.
+        # modeled for a demo.
         "type": "custom",
         "name": "lookup_ehr_history",
         "description": (

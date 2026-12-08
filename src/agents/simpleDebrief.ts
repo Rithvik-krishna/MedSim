@@ -4,7 +4,7 @@
 // evaluation UI can render either source unchanged.
 
 import type { ActivePatient, ExamSystem } from '../game/types';
-import type { ChatMessage } from '../voice/claude';
+import type { ChatMessage } from '../voice/patientChat';
 import type { CaseEvaluationInput, VerdictBand } from './customTools';
 import { TESTS } from '../data/tests';
 import { TREATMENTS } from '../data/treatments';

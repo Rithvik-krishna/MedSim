@@ -35,7 +35,7 @@ import AgoraRTC, {
 } from 'agora-rtc-sdk-ng';
 import AgoraRTM, { type RTMClient } from 'agora-rtm';
 import { voiceMetrics } from './voiceMetrics';
-import { streamClaude, type ChatMessage } from './claude';
+import { streamPatientChat, type ChatMessage } from './patientChat';
 import { decodeRtmJson, mergeTurnText, parseAgentMessage, type AgentRtmMessage } from './transcriptParser';
 import { startAgentEventPoller, type AgentEvent } from '../agents/agentEvents';
 
@@ -906,7 +906,7 @@ export class Conversation {
     const controller = new AbortController();
     let assistantText = '';
     try {
-      for await (const token of streamClaude(this.systemPrompt, this.messages, controller.signal)) {
+      for await (const token of streamPatientChat(this.systemPrompt, this.messages, controller.signal)) {
         assistantText += token;
       }
     } catch (err: any) {

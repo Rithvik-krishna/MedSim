@@ -1,7 +1,7 @@
 import { Conversation, type ConversationListeners } from './conversation';
 import { buildPersona, buildInitialLine, isPediatric, parentGenderFor } from './patientPersona';
 import type { PatientCase } from '../game/types';
-import type { ChatMessage } from './claude';
+import type { ChatMessage } from './patientChat';
 import { LANG_LOCALE, type Lang } from '../game/lang';
 
 const HISTORY_PREFIX = 'medsim:conv:';

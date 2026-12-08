@@ -13,10 +13,10 @@
  *   - sendInterrupt(), jump the queue.
  *   - openEventStream(), async iterator over events, with the
  *                             reconnect+dedupe pattern from
- *                             `shared/managed-agents-client-patterns.md`.
+ *                             reconnect and dedupe pattern.
  *
  * TODO: verify event/field shapes against
- * https://platform.claude.com/docs/en/managed-agents/ before submission.
+ * Managed Agents documentation.
  */
 
 const AGENT_BASE = '/agent';
