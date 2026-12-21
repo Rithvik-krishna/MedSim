@@ -27,7 +27,7 @@ PROVIDERS: dict[str, dict[str, str]] = {
         "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "key_env": "GEMINI_API_KEY",
         "model_env": "GEMINI_MODEL",
-        "default_model": "gemini-2.5-flash",
+        "default_model": "gemini-3.5-flash-lite",
     },
     "sarvam": {
         "url": "https://api.sarvam.ai/v1/chat/completions",
