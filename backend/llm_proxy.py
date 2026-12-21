@@ -405,7 +405,11 @@ async def patient_chat_completions(request: Request):
     client = _client_factory()
     for cfg in cfgs:
         body = build_upstream_body(payload, cfg)
-        headers = {"Authorization": f"Bearer {cfg['api_key']}", "Content-Type": "application/json"}
+        headers = {
+            "Authorization": f"Bearer {cfg['api_key']}",
+            "Content-Type": "application/json",
+            "Accept-Encoding": "identity",
+        }
         for attempt in range(2):
             retry = attempt == 1
             try:
@@ -439,7 +443,7 @@ async def patient_chat_completions(request: Request):
 
             # Read the first bytes before committing to this provider: an error or
             # empty stream here can still fall through to a retry or the next one.
-            it = resp.aiter_raw()
+            it = resp.aiter_bytes()
             try:
                 first = await it.__anext__()
             except (httpx.HTTPError, StopAsyncIteration) as e:
