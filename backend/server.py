@@ -1358,12 +1358,44 @@ def run_triage_reasoning(
 
 
 @app.post("/agent/triage/classify", response_model=TriageClassifyResponse)
-def triage_classify(req: TriageClassifyRequest):
-    """Opus 4.7 one-shot ESI classification for ER arrivals. Separate
-    from the Managed Agent event stream, this is a stateless direct
-    inference endpoint."""
-    client = get_anthropic_client()
-    return run_triage_reasoning(client, req)
+async def triage_classify(req: TriageClassifyRequest):
+    """One-shot ESI classification for ER arrivals. Uses Anthropic when configured,
+    otherwise falls back to the configured llm_provider (Gemini / Sarvam / Groq)."""
+    if _anthropic_client is not None or os.environ.get("ANTHROPIC_API_KEY"):
+        client = get_anthropic_client()
+        return run_triage_reasoning(client, req)
+    import llm_provider
+
+    messages = [
+        {"role": "system", "content": ESI_TRIAGE_SYSTEM_PROMPT},
+        {"role": "user", "content": _format_triage_user_message(req)},
+    ]
+    msg, prov_name = await llm_provider.chat(
+        messages, json_mode=True, max_tokens=TRIAGE_MAX_TOKENS, temperature=0.1
+    )
+    raw = llm_provider.strip_think(msg.get("content") or "").strip()
+    if raw.startswith("```"):
+        raw = raw.strip("`")
+        if raw.lower().startswith("json"):
+            raw = raw[4:]
+        raw = raw.strip()
+    try:
+        parsed = json.loads(raw)
+    except ValueError as e:
+        raise HTTPException(status_code=502, detail=f"triage model returned malformed JSON: {e}")
+    esi = str(parsed.get("esi_level", "")).strip()
+    if esi not in ALLOWED_ESI_LEVELS:
+        raise HTTPException(status_code=502, detail=f"triage model returned invalid esi_level: {esi!r}")
+    red_flags_raw = parsed.get("red_flags", [])
+    red_flags = [str(x) for x in red_flags_raw] if isinstance(red_flags_raw, list) else []
+    model_used = (llm_provider.provider_config(prov_name) or {}).get("model") or prov_name
+    return TriageClassifyResponse(
+        patient_id=req.patient_id,
+        esi_level=esi,
+        rationale=str(parsed.get("rationale", "")).strip(),
+        red_flags=red_flags,
+        model=model_used,
+    )
 
 
 # ───────────────────────────────────────────────────────────────────────────
@@ -1393,34 +1425,48 @@ class PatientStreamRequest(BaseModel):
 
 @app.post("/agent/patient/stream")
 async def patient_stream(req: PatientStreamRequest):
-    client = get_async_anthropic_client()
+    use_anthropic = _anthropic_async_client is not None or bool(os.environ.get("ANTHROPIC_API_KEY"))
 
     async def generator():
         try:
-            async with client.messages.stream(  # type: ignore[attr-defined]
-                model=PATIENT_MODEL,
-                max_tokens=PATIENT_MAX_TOKENS,
-                system=[
-                    {
-                        "type": "text",
-                        "text": req.system,
-                        "cache_control": {"type": "ephemeral"},
-                    }
-                ],
-                messages=[
+            if use_anthropic:
+                client = get_async_anthropic_client()
+                async with client.messages.stream(  # type: ignore[attr-defined]
+                    model=PATIENT_MODEL,
+                    max_tokens=PATIENT_MAX_TOKENS,
+                    system=[
+                        {
+                            "type": "text",
+                            "text": req.system,
+                            "cache_control": {"type": "ephemeral"},
+                        }
+                    ],
+                    messages=[
+                        {"role": m.role, "content": m.content} for m in req.messages
+                    ],
+                ) as stream:
+                    async for event in stream:
+                        etype = getattr(event, "type", None)
+                        if etype != "content_block_delta":
+                            continue
+                        delta = getattr(event, "delta", None)
+                        if getattr(delta, "type", None) != "text_delta":
+                            continue
+                        text = getattr(delta, "text", "")
+                        if not text:
+                            continue
+                        yield "data: " + json.dumps({"text": text}) + "\n\n"
+            else:
+                import llm_provider
+
+                msgs = [{"role": "system", "content": req.system}] + [
                     {"role": m.role, "content": m.content} for m in req.messages
-                ],
-            ) as stream:
-                async for event in stream:
-                    etype = getattr(event, "type", None)
-                    if etype != "content_block_delta":
-                        continue
-                    delta = getattr(event, "delta", None)
-                    if getattr(delta, "type", None) != "text_delta":
-                        continue
-                    text = getattr(delta, "text", "")
-                    if not text:
-                        continue
+                ]
+                msg, _ = await llm_provider.chat(
+                    msgs, max_tokens=PATIENT_MAX_TOKENS, temperature=0.7
+                )
+                text = llm_provider.strip_think(msg.get("content") or "")
+                if text:
                     yield "data: " + json.dumps({"text": text}) + "\n\n"
             yield "data: " + json.dumps({"done": True}) + "\n\n"
         except asyncio.CancelledError:

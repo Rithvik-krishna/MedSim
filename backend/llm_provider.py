@@ -23,6 +23,12 @@ from fastapi import HTTPException
 log = logging.getLogger("medsim.llm")
 
 PROVIDERS: dict[str, dict[str, str]] = {
+    "gemini": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "key_env": "GEMINI_API_KEY",
+        "model_env": "GEMINI_MODEL",
+        "default_model": "gemini-2.5-flash",
+    },
     "sarvam": {
         "url": "https://api.sarvam.ai/v1/chat/completions",
         "key_env": "SARVAM_API_KEY",
@@ -47,6 +53,8 @@ def provider_config(name: str) -> Optional[dict[str, str]]:
     if not spec:
         return None
     key = os.environ.get(spec["key_env"], "").strip()
+    if not key and name == "gemini":
+        key = os.environ.get("GOOGLE_API_KEY", "").strip()
     if not key:
         return None
     return {
@@ -74,7 +82,7 @@ def require_provider(preferred: Optional[str] = None) -> dict[str, str]:
     if not cfgs:
         raise HTTPException(
             status_code=503,
-            detail="No LLM provider configured: set SARVAM_API_KEY (or GROQ_API_KEY).",
+            detail="No LLM provider configured: set GEMINI_API_KEY, SARVAM_API_KEY, or GROQ_API_KEY.",
         )
     return cfgs[0]
 
@@ -83,6 +91,7 @@ def llm_health() -> dict[str, Any]:
     cfgs = configured_providers()
     return {
         "preferred": provider_order()[0],
+        "gemini_configured": provider_config("gemini") is not None,
         "sarvam_configured": provider_config("sarvam") is not None,
         "groq_configured": provider_config("groq") is not None,
         "active": cfgs[0]["name"] if cfgs else None,
@@ -147,7 +156,7 @@ async def chat(
     if not cfgs:
         raise HTTPException(
             status_code=503,
-            detail="No LLM provider configured: set SARVAM_API_KEY (or GROQ_API_KEY).",
+            detail="No LLM provider configured: set GEMINI_API_KEY, SARVAM_API_KEY, or GROQ_API_KEY.",
         )
     payload: dict[str, Any] = {
         "messages": messages,

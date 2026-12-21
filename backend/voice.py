@@ -170,8 +170,8 @@ def _llm_block(
     system_prompt: str, greeting: str, *, probe: bool = False, lang: str | None = "en",
     token_meta: Optional[dict[str, Any]] = None,
 ) -> dict[str, Any]:
-    """PATIENT_LLM_PROVIDER = sarvam (default) | groq | managed (Agora-managed
-    OpenAI, no key needed). sarvam/groq fall back to the other if unconfigured.
+    """PATIENT_LLM_PROVIDER = gemini | sarvam (default) | groq | managed (Agora-managed
+    OpenAI, no key needed). Configured providers fall back to the others if one fails.
 
     When a verified public URL exists, Agora calls our /llm proxy (which cleans
     blank noise turns and holds the real key) with a per-agent bearer token.

@@ -17,7 +17,7 @@ services:
       - key: NODE_VERSION
         value: 22.12.0
       - key: PATIENT_LLM_PROVIDER
-        value: sarvam
+        value: gemini
       - key: MURF_REGION
         sync: false
       - key: PUBLIC_URL
@@ -33,6 +33,8 @@ services:
       - key: AGORA_CUSTOMER_SECRET
         sync: false
       - key: MURF_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
         sync: false
       - key: SARVAM_API_KEY
         sync: false
