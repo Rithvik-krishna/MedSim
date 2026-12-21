@@ -1,6 +1,7 @@
 <p align="center"><img src="media/readme/header.svg" width="100%" alt="MedSim, The Voice-First Clinical Simulator"></p>
 
 <p align="center">
+  <a href="https://medsim-qt59.onrender.com/"><img alt="Live demo" src="https://img.shields.io/badge/live_demo-open-a8e27c?style=for-the-badge"></a>
   <img alt="Agora Conversational AI" src="https://img.shields.io/badge/Agora-Conversational_AI-0b1f4b?style=for-the-badge">
   <img alt="Murf Falcon" src="https://img.shields.io/badge/Murf-Falcon_TTS-a8e27c?style=for-the-badge">
   <img alt="Sarvam" src="https://img.shields.io/badge/Sarvam-STT_+_LLM-0b1f4b?style=for-the-badge">
@@ -9,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="https://medsim-qt59.onrender.com/"><b>Live demo</b></a> &nbsp;·&nbsp;
   <a href="media/trailer.mp4"><b>Watch trailer</b></a> &nbsp;·&nbsp;
   <a href="#run-it"><b>Run it</b></a> &nbsp;·&nbsp;
   <a href="#how-it-works"><b>How it works</b></a>
@@ -198,7 +200,8 @@ Everything also works by typing if voice fails.
 - **Build:** `pip install -r backend/requirements.txt && npm ci && npm run build`
 - **Start:** `cd backend && uvicorn server:app --host 0.0.0.0 --port $PORT`; health check at `/health`, autodeploy from `main`.
 - **Env vars** go in the Render dashboard, never in git: the Agora, Murf, Sarvam and Groq keys plus `PATIENT_LLM_PROVIDER=sarvam`.
-- **Set `PUBLIC_URL` and `FRONTEND_ORIGINS`** to `https://<service>.onrender.com` so Agora reaches the LLM route with no tunnel (leave `PATIENT_LLM_TUNNEL` unset).
+- **Set `PUBLIC_URL` and `FRONTEND_ORIGINS`** to `https://medsim-qt59.onrender.com` so Agora reaches the LLM route with no tunnel (leave `PATIENT_LLM_TUNNEL` unset).
+- **Live deployment:** [https://medsim-qt59.onrender.com/](https://medsim-qt59.onrender.com/)
 - **Free plan** sleeps after 15 minutes idle; the first request takes about 50 s.
 
 <img src="media/readme/divider.svg" width="100%">
