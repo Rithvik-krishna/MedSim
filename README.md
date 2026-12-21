@@ -11,13 +11,13 @@
 
 <p align="center">
   <a href="https://medsim-qt59.onrender.com/"><b>Live demo</b></a> &nbsp;·&nbsp;
-  <a href="media/trailer.mp4"><b>Watch trailer</b></a> &nbsp;·&nbsp;
+  <a href="https://drive.google.com/file/d/1ZY8UyiArM5gpoRSLfropAXttOlyUuD0N/view?usp=sharing"><b>Watch trailer</b></a> &nbsp;·&nbsp;
   <a href="#run-it"><b>Run it</b></a> &nbsp;·&nbsp;
   <a href="#how-it-works"><b>How it works</b></a>
 </p>
 
-<p align="center"><a href="media/trailer.mp4"><img src="media/trailer.webp" width="900" alt="MedSim trailer"></a></p>
-<p align="center"><sub>The preview above is silent. Click it to play the full 82-second trailer with sound.</sub><br><a href="media/trailer.mp4"><b>▶ Watch the trailer with sound (MP4, 82 s)</b></a></p>
+<p align="center"><a href="https://drive.google.com/file/d/1ZY8UyiArM5gpoRSLfropAXttOlyUuD0N/view?usp=sharing"><img src="media/trailer.webp" width="900" alt="MedSim trailer"></a></p>
+<p align="center"><sub>The preview above is silent. Click it to play the full 82-second trailer with sound.</sub><br><a href="https://drive.google.com/file/d/1ZY8UyiArM5gpoRSLfropAXttOlyUuD0N/view?usp=sharing"><b>▶ Watch the trailer with sound (MP4, 82 s)</b></a></p>
 
 <img src="media/readme/divider.svg" width="100%">
 
